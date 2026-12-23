@@ -74,3 +74,15 @@ jobs:
         run: |
           bird --version || true
           go test -tags integration -run TestIntegration ./...
+
+  # The release builds this image from the tag; without this job a broken Dockerfile shows up only then (v0.7.2).
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the container image and start it
+        run: |
+          docker build -t birdy:ci .
+          docker run --rm birdy:ci version
