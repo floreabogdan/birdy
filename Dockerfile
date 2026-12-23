@@ -3,7 +3,7 @@
 # ── build ────────────────────────────────────────────────────────────────
 # Both base images are pinned by digest so a build is reproducible and a moved
 # tag cannot change what ships; Dependabot (docker ecosystem) bumps the digests.
-FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
 
 # Cache modules first.
@@ -22,7 +22,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
 # Alpine's "bird2" package, not "bird": since Alpine 3.22 "bird" is BIRD 3, and
 # the syntax check has to parse the config the way the BIRD 2.x daemon on the
 # host will.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 # ca-certificates: outbound TLS (PeeringDB, SMTP over TLS).
 # bird2: the "bird -p" parser birdy uses to syntax-check a candidate config.
 #       This is NOT the running daemon — that stays on the host and is reached
