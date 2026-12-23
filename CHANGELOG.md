@@ -6,6 +6,18 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-24
+
+> **Upgrading:** nothing to do. Rendered config, the database (schema version 42) and the
+> behaviour are the same as in 0.7.1.
+
+Maintenance release: no code change, only a rebuild with current versions.
+
+### Changed
+- Built with the current Go 1.26 patch release, `modernc.org/sqlite` 1.64.0 and
+  `golang.org/x/crypto` 0.62.0.
+- **The container image is built on Alpine 3.25**, with Go 1.27.
+
 ## [0.7.1] - 2026-11-17
 
 > **Upgrading:** everyone is signed out once (sessions are now stored hashed; schema
@@ -872,7 +884,8 @@ router and gives you:
 - Multi-arch release binaries (Linux amd64/arm64/arm, FreeBSD, macOS) and a
   multi-arch container image on GHCR.
 
-[Unreleased]: https://github.com/floreabogdan/birdy/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/floreabogdan/birdy/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/floreabogdan/birdy/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/floreabogdan/birdy/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/floreabogdan/birdy/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/floreabogdan/birdy/compare/v0.5.0...v0.6.0
