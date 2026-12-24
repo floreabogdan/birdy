@@ -6,6 +6,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-24
+
+> **Upgrading:** nothing to do. The program is the same as in 0.7.2.
+
+### Fixed
+- **The container image builds again.** 0.7.2 was published without one: on Alpine 3.25 the
+  `bird2` package took group id 102 before the birdy account was created. The account still
+  has uid 101 / gid 102, so existing volumes work unchanged.
+
 ## [0.7.2] - 2026-12-24
 
 > **Upgrading:** nothing to do. Rendered config, the database (schema version 42) and the
@@ -884,7 +893,8 @@ router and gives you:
 - Multi-arch release binaries (Linux amd64/arm64/arm, FreeBSD, macOS) and a
   multi-arch container image on GHCR.
 
-[Unreleased]: https://github.com/floreabogdan/birdy/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/floreabogdan/birdy/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/floreabogdan/birdy/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/floreabogdan/birdy/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/floreabogdan/birdy/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/floreabogdan/birdy/compare/v0.6.0...v0.7.0
