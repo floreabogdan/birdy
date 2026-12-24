@@ -33,10 +33,12 @@ FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25d
 # used, so an existing birdy-data volume stays owned by it across the upgrade.
 # The state directory holds BGP session passwords in the clear, so it is
 # birdy's alone (0750).
+# The account comes before bird2, whose own accounts take the next free ids: on
+# Alpine 3.25 that was gid 102.
 RUN apk upgrade --no-cache \
- && apk add --no-cache ca-certificates bird2 \
  && addgroup -S -g 102 birdy \
  && adduser -S -u 101 -G birdy -H -h /var/lib/birdy birdy \
+ && apk add --no-cache ca-certificates bird2 \
  && install -d -o birdy -g birdy -m 0750 /var/lib/birdy
 
 COPY --from=build /out/birdy /usr/local/bin/birdy
